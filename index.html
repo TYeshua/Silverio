@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Forma Cidade | Qualificação Profissional</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="#inicio"><span>Forma</span> Cidade</a>
+    <nav class="menu" id="menu">
+      <a href="#inicio">Início</a>
+      <a href="#vagas">Vagas</a>
+      <a href="#cursos">Cursos</a>
+      <a href="#realizacao">Realização</a>
+    </nav>
+    <div class="actions">
+      <button class="btn ghost" onclick="openModal('loginModal')">Entrar</button>
+      <button class="btn primary" onclick="openModal('cadastroModal')">Cadastre-se</button>
+      <button class="hamb" onclick="toggleMenu()">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="inicio" class="hero">
+      <div class="hero-text">
+        <span class="tag">Cidade / Município</span>
+        <h1>Qualifique seu futuro<br>com nossos cursos!</h1>
+        <p>No Forma Cidade, unimos tecnologia, ensino humanizado e formação prática para impulsionar sua carreira.</p>
+        <div class="badges">
+          <span>Cursos Práticos</span>
+          <span>Certificação</span>
+          <span>Vagas Limitadas</span>
+        </div>
+        <div class="hero-buttons">
+          <a class="btn primary big" href="#vagas">Ver Vagas Disponíveis</a>
+          <a class="btn outline big" href="#cursos">Nossos Cursos</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="circle"></div>
+        <h3>Portal de Inscrições</h3>
+        <p>Cadastro, login e seleção de cursos em uma página moderna e responsiva.</p>
+        <ul>
+          <li>✔ Cadastro de alunos</li>
+          <li>✔ Turmas disponíveis</li>
+          <li>✔ Recuperação de senha</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="vagas" class="section light">
+      <span class="tag center">Inscrições</span>
+      <h2>Turmas Disponíveis</h2>
+      <p class="subtitle">Cursos ministrados por especialistas dedicados à formação profissional.</p>
+      <div class="grid vagas-grid" id="vagasGrid"></div>
+    </section>
+
+    <section id="cursos" class="section">
+      <span class="tag center">Formação</span>
+      <h2>Nossos Cursos</h2>
+      <p class="subtitle">Formações práticas pensadas para ampliar oportunidades no mercado de trabalho.</p>
+      <div class="grid cursos-grid" id="cursosGrid"></div>
+    </section>
+
+    <section id="realizacao" class="section light">
+      <span class="tag center">Parceiros</span>
+      <h2>Realização</h2>
+      <p class="subtitle">Este projeto é uma iniciativa institucional executada com apoio de parceiros.</p>
+      <div class="partners">
+        <div class="partner"><strong>SECTET</strong><h3>Agência Financiadora</h3><p>Secretaria de Ciência, Tecnologia e Educação Superior, Profissional e Tecnológica.</p></div>
+        <div class="partner"><strong>UFPA</strong><h3>Execução do Projeto</h3><p>Universidade Federal do Pará.</p></div>
+        <div class="partner"><strong>FADESP</strong><h3>Suporte Administrativo</h3><p>Fundação de Amparo e Desenvolvimento da Pesquisa.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>© 2026 Forma Cidade. Feito para o seu futuro.</footer>
+
+  <div class="modal" id="cadastroModal">
+    <div class="modal-box">
+      <button class="close" onclick="closeModal('cadastroModal')">×</button>
+      <h2>Cadastro de Aluno</h2>
+      <p>Preencha os dados abaixo para se cadastrar.</p>
+      <form onsubmit="event.preventDefault(); alert('Cadastro enviado com sucesso!')">
+        <input required placeholder="Nome Completo">
+        <input required placeholder="Login / Usuário">
+        <input required type="email" placeholder="E-mail">
+        <input required placeholder="Telefone / WhatsApp">
+        <input required type="password" placeholder="Senha">
+        <input required type="password" placeholder="Confirmar Senha">
+        <label class="check"><input required type="checkbox"> Li e aceito os termos de uso.</label>
+        <button class="btn primary full">Cadastrar</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal" id="loginModal">
+    <div class="modal-box">
+      <button class="close" onclick="closeModal('loginModal')">×</button>
+      <h2>Acesso ao Portal</h2>
+      <p>Entre na sua conta para se inscrever nas vagas.</p>
+      <form onsubmit="event.preventDefault(); alert('Login demonstrativo')">
+        <input required placeholder="Login ou E-mail">
+        <input required type="password" placeholder="Senha">
+        <button class="btn primary full">Entrar</button>
+      </form>
+      <button class="link" onclick="switchModal('loginModal','senhaModal')">Esqueceu a senha?</button>
+      <button class="link" onclick="switchModal('loginModal','cadastroModal')">Não tem uma conta? Cadastre-se</button>
+    </div>
+  </div>
+
+  <div class="modal" id="senhaModal">
+    <div class="modal-box">
+      <button class="close" onclick="closeModal('senhaModal')">×</button>
+      <h2>Recuperar Senha</h2>
+      <p>Informe seu login ou e-mail para redefinir a senha.</p>
+      <form onsubmit="event.preventDefault(); alert('Link de redefinição enviado!')">
+        <input required placeholder="Login ou E-mail">
+        <button class="btn primary full">Enviar Link</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
